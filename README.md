@@ -67,7 +67,9 @@ That is _very_ expensive.
 {/if}
 ```
 
-A post runs in the browser only if it has a `<script>` or uses a block (`:::name`, `::name` or `:name[...]`). Otherwise it is plain HTML. A `<script module>` or an element replaced in `elements.js` does not by itself make a post run.
+A post runs in the browser only if it has a `<script>` or uses a block (`:::name`, `::name` or `:name[...]`). Otherwise it is plain HTML. A `<script module>` or an element replaced in `elements.js` does not by itself make a post run. So an inline handler such as `<button onclick={...}>` does nothing in a post without a `<script>`: add an empty one, `<script></script>`.
+
+`<svelte:head>` is not supported, in a post or in a component it uses: the build fails.
 
 Tailwind classes work in posts and components.
 
@@ -207,9 +209,13 @@ git switch drafts && git pull
 git merge main
 ```
 
-To publish:
+To publish, commit and push the drafts first, then merge:
 
 ```bash
+git switch drafts
+git add -A
+git commit -m "post: my article"
+git push origin drafts
 git switch main && git pull
 git merge drafts
 git push origin main
