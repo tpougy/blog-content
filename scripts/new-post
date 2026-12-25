@@ -47,10 +47,10 @@ def scaffold(title: str, vault_root: Path) -> None:
         post_dir = base / slug
         post_dir.mkdir(parents=True, exist_ok=True)
         (post_dir / "assets").mkdir(exist_ok=True)
-        (post_dir / "article.md").write_text(
+        (post_dir / "article.svx").write_text(
             f'---\ntitle: "{title}"\ndescription: ""\ndate: {today}\nlang: {lang}\ndraft: true\n---\n\n'
         )
-        print(f"Created: {post_dir / 'article.md'}")
+        print(f"Created: {post_dir / 'article.svx'}")
 
 
 if __name__ == "__main__":
