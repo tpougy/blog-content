@@ -1,77 +1,232 @@
-# tpougy.blog — Content
+# tpougy blog — Content
 
-Obsidian vault and content repository for [tpougy.blog](https://tpougy.blog).
+Posts and projects for [blog.tpou.gy](https://blog.tpou.gy). Posts are [mdsvex](https://mdsvex.com) files (`.svx`): Markdown and Svelte 5 in the same file. The frontend lives in [`tpougy/blog`](https://github.com/tpougy/blog).
+
+> Posts and components are code that runs during the build. Give write access to this repository only to people you trust.
 
 ## Layout
 
 ```
-posts/
-  en/NN-slug/
-    article.md
-    assets/
-  pt/NN-slug/
-    article.md
-    assets/
-projects/
-  en/project-name/index.md
-  pt/project-name/index.md
-scripts/
-  new-post
+package.json        optional: npm libraries and plugins
+mdsvex/             optional
+  plugins.js        mdsvex plugins
+  elements.js       element replacements and :::name blocks
+components/         shared components
+posts/{en,pt}/NN-slug/
+  article.svx
+  Chart.svelte      used by this post only
+  assets/
+projects/{en,pt}/name/
+  index.md          plain Markdown
+scripts/new-post
 ```
 
-## Writing a new post
+Post folder names take lowercase letters, digits and hyphens only.
 
-Run from the vault root:
+## New post
 
 ```bash
 ./scripts/new-post "My Article Title"
 ```
 
-This scaffolds stubs for **both** EN and PT in a single command with an auto-incremented numeric prefix, empty `assets/` directories, and `draft: true` so the post does not appear on the published site until the field is removed or set to `false`.
+Creates the EN and PT folders with the next number, an `article.svx`, an empty `assets/` and `draft: true`. Requires [`uv`](https://docs.astral.sh/uv/) 0.9 or newer.
 
-> **Note:** `uvx new-post "My Article"` does **not** work — `uvx` only runs PyPI-published packages, not local files. Use `./scripts/new-post` (with the execute bit) or `uv run --script scripts/new-post "My Article"` if the execute bit is not set.
+A draft is left out of lists and RSS only. **Its page is still built, and it is in the sitemap and in the site search**: once on `main`, it is public. Remove `draft` to list the post.
 
-## Publishing
+## Writing
 
-Write drafts on the `drafts` branch. When a post is ready to publish:
+Frontmatter: `title`, `description`, `date`, `lang` (`en` or `pt`) and optionally `draft`.
 
-```bash
-git checkout main
-git merge drafts
-git push origin main
+Posts use mdsvex syntax, which differs from common Markdown (projects stay common Markdown):
+
+| To get | Write |
+| --- | --- |
+| Bold | `*bold*` |
+| Italic | `_italic_` |
+| A literal brace | `\{` and `\}` |
+| A bare link | `<https://example.com>` |
+| A literal `word:name[...]` | `word\:name[...]` |
+
+Without the backslash, `word:name[...]` is read as a `:name` block and stops the build.
+
+Svelte works anywhere in the post. Block tags (`{#if}`, `{:else}`, `{/if}`, `{#each}`...) go on their own lines, and an unclosed block stops the build:
+
+```svelte
+<script lang="ts">
+  let rate = $state(5);
+</script>
+
+<input type="range" min="1" max="10" bind:value={rate} />
+
+The rate is *{rate}%*.
+
+{#if rate > 7}
+
+That is _very_ expensive.
+
+{/if}
 ```
 
-Pushing to `main` will (after Phase 4) trigger a Cloudflare Workers production build automatically.
+A post runs in the browser only if it has a `<script>` or uses a block (`:::name`, `::name` or `:name[...]`). Otherwise it is plain HTML. A `<script module>` or an element replaced in `elements.js` does not by itself make a post run. So an inline handler such as `<button onclick={...}>` does nothing in a post without a `<script>`: add an empty one, `<script></script>`.
 
-## Images
+`<svelte:head>` is not supported, in a post or in a component it uses: the build fails.
 
-### Regular images
+Tailwind classes work in posts and components.
 
-Place image files in `./assets/` next to the article and reference them with a relative path:
+### Code blocks
+
+Set a title after the language and list the lines to highlight in braces:
+
+````md
+```ts title="src/consts.ts" {1,3-4}
+````
+
+Line numbers and the copy button are automatic.
+
+### Images
+
+Put images in the post's `assets/` and use a relative path. They are optimized at build time:
 
 ```md
 ![Alt text](./assets/diagram.png)
 ```
 
-### Theme-aware images (light/dark variants)
+For a light/dark pair, put both files in the **frontend** repository, in its `public/` folder (`blog/public/` in the local workspace), for example `public/diagrams/flow.light.svg` and `flow.dark.svg`, and reference one by absolute path. The site shows the one that matches the theme:
 
-Images that should switch between light and dark mode require a different setup:
+```md
+![Alt text](/diagrams/flow.light.svg)
+```
 
-1. **Place both variants in the frontend repo** at `blog/public/<some-path>/`:
-   ```
-   blog/public/diagrams/my-image.light.svg
-   blog/public/diagrams/my-image.dark.svg
-   ```
+## Components
 
-2. **Reference the image with an absolute path** from the article:
-   ```md
-   ![Alt text](/diagrams/my-image.light.svg)
-   ```
+Shared components go in `components/`; a component used by one post sits beside its `article.svx`. A component used by both languages belongs in `components/`.
 
-The rehype plugin detects the `.light.` or `.dark.` suffix and generates a `<picture>` element that swaps the image based on the active theme.
+```svelte
+<script lang="ts">
+  import Counter from "$components/Counter.svelte";
+  import Chart from "./Chart.svelte";
+</script>
+```
 
-> **Why `blog/public/`?** Cloudflare Workers serves both variants as static assets from the same path. If you place them in `./assets/` relative to the post, the derived sibling cannot be resolved at serve time.
+Every component must render at build time. Code that needs the browser (`window`, canvas) goes in `$effect` or `onMount`.
 
-## Requirements
+## `:::name` blocks and element replacements
 
-- [`uv`](https://docs.astral.sh/uv/) >= 0.9.x installed locally — Python is auto-managed by uv, no separate installation needed.
+A block is a component you can use in any post without importing it. This `:::nota` block takes three files. The dev server does not pick up new or changed files in `mdsvex/` reliably: restart it after creating or changing anything there.
+
+`components/Nota.svelte`:
+
+```svelte
+<script lang="ts">
+  let { children, label } = $props();
+  let open = $state(true);
+</script>
+
+<aside class="my-4 border-2 p-4">
+  <button onclick={() => (open = !open)}>
+    {#if label}{@render label()}{:else}Note{/if}
+  </button>
+  {#if open}{@render children?.()}{/if}
+</aside>
+```
+
+`mdsvex/directives.js`, where each export becomes a `:::name` block:
+
+```js
+export { default as nota } from "../components/Nota.svelte";
+```
+
+`mdsvex/elements.js`:
+
+```js
+export * as directives from "./directives.js";
+```
+
+Then, in a post (the text in brackets arrives as `label`):
+
+```md
+:::nota[Heads up]
+The body takes *Markdown*.
+:::
+```
+
+`elements.js` also replaces HTML elements in every post. Add this line to the same file to render each blockquote with your own `components/Quote.svelte`, which must render `{@render children?.()}`:
+
+```js
+export { default as blockquote } from "../components/Quote.svelte";
+```
+
+## Plugins
+
+`mdsvex/plugins.js` exports an array of mdsvex 1.x plugins, your own or from npm. remark and rehype plugins do not work. For example, this table of contents, written `::toc[On this page]` in a post, needs `bun add @mdsvex/plugin-toc` first (see Libraries):
+
+```js
+import { toc } from "@mdsvex/plugin-toc";
+
+export default [toc()];
+```
+
+The file cannot use top-level `await`. As with everything in `mdsvex/`, restart the dev server after changing it.
+
+## Libraries
+
+The first time, create `package.json` in this folder:
+
+```json
+{ "private": true, "type": "module" }
+```
+
+Then:
+
+```bash
+bun add some-library
+git add package.json bun.lock
+```
+
+Keep packages in `dependencies`, not `devDependencies`, and always commit `bun.lock`: the build fails without it. `svelte` comes from the frontend.
+
+On a fresh clone, run `bun install` here before previewing. Restart the dev server after adding a Svelte library.
+
+## Preview
+
+With this repository cloned next to the frontend, run in `blog/`:
+
+```bash
+nvm install                                    # Node 22.24.0; first time only
+nvm use
+bun install                                    # first time and after frontend updates
+rm -rf content && ln -s ../blog-content content
+bun run dev
+```
+
+## Publishing
+
+Write on the `drafts` branch. Before starting, bring it up to date:
+
+```bash
+git switch main && git pull
+git switch drafts && git pull
+git merge main
+```
+
+To publish, commit and push the drafts first, then merge:
+
+```bash
+git switch drafts
+git add -A
+git commit -m "post: my article"
+git push origin drafts
+git switch main && git pull
+git merge drafts
+git push origin main
+```
+
+A push to `main` builds and deploys the site. If the build fails, the published version stays up.
+
+To check a pushed branch before merging, run in `blog/`:
+
+```bash
+CONTENT_REF=drafts bun run build && bun run preview
+```
+
+This replaces `content/` with a clone of that branch; redo the link afterwards.
