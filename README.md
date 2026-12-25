@@ -31,7 +31,7 @@ Post folder names take lowercase letters, digits and hyphens only.
 
 Creates the EN and PT folders with the next number, an `article.svx`, an empty `assets/` and `draft: true`. Requires [`uv`](https://docs.astral.sh/uv/) 0.9 or newer.
 
-A draft is left out of lists and RSS, but **its page is still built**: once on `main`, anyone with the URL can read it. Remove `draft` to list the post.
+A draft is left out of lists and RSS only. **Its page is still built, and it is in the sitemap and in the site search**: once on `main`, it is public. Remove `draft` to list the post.
 
 ## Writing
 
@@ -67,7 +67,7 @@ That is _very_ expensive.
 {/if}
 ```
 
-A post runs in the browser only if it has a `<script>` or uses a `:::name` block. Otherwise it is plain HTML. Replacing an element in `elements.js` does not by itself make a post run.
+A post runs in the browser only if it has a `<script>` or uses a block (`:::name`, `::name` or `:name[...]`). Otherwise it is plain HTML. A `<script module>` or an element replaced in `elements.js` does not by itself make a post run.
 
 Tailwind classes work in posts and components.
 
@@ -89,7 +89,7 @@ Put images in the post's `assets/` and use a relative path. They are optimized a
 ![Alt text](./assets/diagram.png)
 ```
 
-For a light/dark pair, put both files in the **frontend** repository, under `blog/public/` (for example `blog/public/diagrams/flow.light.svg` and `flow.dark.svg`), and reference one by absolute path. The site shows the one that matches the theme:
+For a light/dark pair, put both files in the **frontend** repository, in its `public/` folder (`blog/public/` in the local workspace), for example `public/diagrams/flow.light.svg` and `flow.dark.svg`, and reference one by absolute path. The site shows the one that matches the theme:
 
 ```md
 ![Alt text](/diagrams/flow.light.svg)
@@ -110,7 +110,7 @@ Every component must render at build time. Code that needs the browser (`window`
 
 ## `:::name` blocks and element replacements
 
-A block is a component you can use in any post without importing it. This `:::nota` block takes three files.
+A block is a component you can use in any post without importing it. This `:::nota` block takes three files. The dev server does not pick up new or changed files in `mdsvex/` reliably: restart it after creating or changing anything there.
 
 `components/Nota.svelte`:
 
@@ -148,7 +148,7 @@ The body takes *Markdown*.
 :::
 ```
 
-`elements.js` also replaces HTML elements in every post. This line renders each blockquote with your component:
+`elements.js` also replaces HTML elements in every post. Add this line to the same file to render each blockquote with your own `components/Quote.svelte`, which must render `{@render children?.()}`:
 
 ```js
 export { default as blockquote } from "../components/Quote.svelte";
@@ -164,7 +164,7 @@ import { toc } from "@mdsvex/plugin-toc";
 export default [toc()];
 ```
 
-The file cannot use top-level `await`. Restart the dev server after changing a plugin.
+The file cannot use top-level `await`. As with everything in `mdsvex/`, restart the dev server after changing it.
 
 ## Libraries
 
@@ -190,17 +190,27 @@ On a fresh clone, run `bun install` here before previewing. Restart the dev serv
 With this repository cloned next to the frontend, run in `blog/`:
 
 ```bash
-nvm use                                        # Node 22.24.0
+nvm install                                    # Node 22.24.0; first time only
+nvm use
+bun install                                    # first time and after frontend updates
 rm -rf content && ln -s ../blog-content content
 bun run dev
 ```
 
 ## Publishing
 
-Write on the `drafts` branch. Bring it up to date with `git merge main` before starting. To publish:
+Write on the `drafts` branch. Before starting, bring it up to date:
 
 ```bash
-git switch main
+git switch main && git pull
+git switch drafts && git pull
+git merge main
+```
+
+To publish:
+
+```bash
+git switch main && git pull
 git merge drafts
 git push origin main
 ```
