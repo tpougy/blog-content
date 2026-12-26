@@ -31,7 +31,7 @@ Post folder names take lowercase letters, digits and hyphens only.
 
 Creates the EN and PT folders with the next number, an `article.svx`, an empty `assets/` and `draft: true`. Requires [`uv`](https://docs.astral.sh/uv/) 0.9 or newer.
 
-A draft is left out of lists and RSS only. **Its page is still built, and it is in the sitemap and in the site search**: once on `main`, it is public. Remove `draft` to list the post.
+A draft on `main` is not published: it has no page, share image, sitemap entry or search entry. You still see its page with `bun run dev`, `CONTENT_REF=drafts bun run build` or a local `CONTENT_SOURCE`, though lists and RSS leave it out there too. An error in a draft stops the build like any other. A draft is not secret: this repository is public, and the images it uses are still copied to the site, unlinked. Remove `draft` to publish.
 
 ## Writing
 
