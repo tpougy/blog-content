@@ -71,5 +71,3 @@ export const SOCIALS: Socials = [
 from pathlib import Path
 print(Path.cwd())
 ```
-
-Teste
