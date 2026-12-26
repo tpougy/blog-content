@@ -81,7 +81,7 @@ Set a title after the language and list the lines to highlight in braces:
 ```ts title="src/consts.ts" {1,3-4}
 ````
 
-Every block has a top bar with the title, or the language when there is no title, and the copy button. Line numbers are automatic and hidden on phones. Colours come from the site theme, so `diff` blocks have no red or green.
+Every block has a top bar with the title, or the language when there is no title (empty with neither), and the copy button. Line numbers are automatic and hidden on phones. Colours come from the site theme, so `diff` blocks have no red or green.
 
 ### Images
 
@@ -126,7 +126,7 @@ Components should look like the rest of the site in both themes. The colour vari
 
 - Text on `--accent` is always black, and `--accent` is never a text colour.
 - Opacity modifiers such as `bg-accent/20` produce nothing. Use `color-mix()` in CSS.
-- `.box` is a box with a 2px border and a hard purple shadow. Add `.press` to a button or link to make it sink and fill on hover or tap.
+- `.box` is a box with a 2px border and a hard purple shadow. Add `.press` to a button or link to make it sink and fill on hover or tap; `.press` uses the element's `::after`, so leave that one free.
 - No rounded corners. Draw icons and arrows as SVG.
 - The post's text styles (paragraph spacing, links, tables) also reach inside components.
 
