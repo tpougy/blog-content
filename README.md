@@ -81,7 +81,7 @@ Set a title after the language and list the lines to highlight in braces:
 ```ts title="src/consts.ts" {1,3-4}
 ````
 
-Line numbers and the copy button are automatic.
+Every block has a top bar with the title, or the language when there is no title, and the copy button. Line numbers are automatic and hidden on phones. Colours come from the site theme, so `diff` blocks have no red or green.
 
 ### Images
 
@@ -109,6 +109,41 @@ Shared components go in `components/`; a component used by one post sits beside 
 ```
 
 Every component must render at build time. Code that needs the browser (`window`, canvas) goes in `$effect` or `onMount`.
+
+## Style
+
+Components should look like the rest of the site in both themes. The colour variables, `.box` and `.press` are a contract with the frontend: use them instead of your own colour values, and no `dark:` variants are needed.
+
+| Variable | Tailwind name | Use |
+| --- | --- | --- |
+| `--bg` | `bg` | page background |
+| `--box` | `box` | box background |
+| `--ink` | `ink` | text |
+| `--strong` | `strong` | headings and borders |
+| `--soft` | `soft` | secondary text |
+| `--accent` | `accent` | fills, shadows, underlines |
+| `--link` | `link` | purple text |
+
+- Text on `--accent` is always black, and `--accent` is never a text colour.
+- Opacity modifiers such as `bg-accent/20` produce nothing. Use `color-mix()` in CSS.
+- `.box` is a box with a 2px border and a hard purple shadow. Add `.press` to a button or link to make it sink and fill on hover or tap.
+- No rounded corners. Draw icons and arrows as SVG.
+- The post's text styles (paragraph spacing, links, tables) also reach inside components.
+
+For example, `components/Counter.svelte`:
+
+```svelte
+<script lang="ts">
+  let count = $state(0);
+</script>
+
+<div class="box my-8 flex items-center gap-4 p-4">
+  <button type="button" class="box press px-3 py-1 font-bold text-strong" onclick={() => count++}>
+    Add one
+  </button>
+  <output class="bg-accent px-2 font-bold text-black">{count}</output>
+</div>
+```
 
 ## `:::name` blocks and element replacements
 
