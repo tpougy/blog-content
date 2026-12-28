@@ -1,0 +1,100 @@
+---
+title: "Comprei um domínio da Guiana"
+description: "Eu queria um domínio que fosse o meu próprio nome, e a compra do tpou.gy foi tão artesanal que acabei pagando em criptodólar."
+date: 2026-12-27
+lang: pt
+---
+
+Eu comprei um domínio da Guiana.
+
+Antes dele eu tinha o tpougy.blog, porque achava legal ter um blog técnico quando você está envolvido em uma carreira ligada à tecnologia. Conforme você vai ganhando experiência, faz posts sobre o que aprendeu e o blog vira uma referência pessoal: se um dia precisar retomar algum ponto que usou em um projeto, pode se basear nos seus próprios posts. Também é uma forma de produzir um impacto positivo na comunidade, pois outras pessoas têm acesso ao que você aprendeu. Acho isso muito legal. Há ainda um ponto profissional legal, que é gerar um portfólio de posts técnicos que mostram o seu conhecimento.
+
+Como na época era sem IA, criei o blog na mão, com Astro e um template que achei bonitinho, o AstroPaper. Comprei o domínio na Hostinger, um serviço bem específico para sites. Era muito ruim, eu não gosto da Hostinger. Depois descobri que a Cloudflare era bem melhor e troquei o domínio para lá.
+
+Estava dando tudo certo, mas sentia que o .blog era limitante. Fiquei com a ideia de que talvez gostaria de ter outras coisas na internet, e a primeira que me veio à cabeça foi o meu próprio encurtador de links, que ficaria esquisito com tpougy.blog. Como já estava de saco cheio da Hostinger, fui direto na Cloudflare procurar outro domínio.
+
+## Os domínios à venda
+
+- tpougy.com, mas eu não sou uma company.
+- tpougy.dev, que achei muito nerd.
+- tpougy.io, que está na moda demais.
+- tpougy.xyz, que é barato mas muito difícil de digitar.
+
+Então pensei: e se eu comprasse um domínio que fosse o meu próprio nome? Ficaria tpou.gy. Fui pesquisar como comprar um .gy e descobri que era possível.
+
+## A compra na Revamped
+
+O .gy é o domínio da Guiana. Na internet só encontrei uma empresa que vendia, a Revamped, que acho que é a que a Guiana escolheu para gerenciar os domínios .gy. Na época, em março de 2026, acho que eles estavam começando a organizar o negócio e era tudo muito artesanal.
+
+A compra não era automática e tive que ser avaliado. Preenchi um formulário e enviei um e-mail e um WhatsApp pedindo a permissão para comprar. Expliquei que queria fazer um site pessoal e que, como o meu nome era tpougy, o tpou.gy cabia super bem. Enviei sem muitas esperanças, mas em 5 dias me responderam que eu tinha sido aprovado.
+
+Não sei se isso foi avaliado só pelo vendedor ou também pelo pessoal que administra o registro do .gy. Se foi pelo registro, fui aprovado, de certa forma, quase pelo governo da Guiana. Se foi só pelo vendedor, foi uma simples análise comercial.
+
+## O pagamento
+
+A segunda parte era efetivamente pagar. Como era tudo muito artesanal, não havia opção de cartão de crédito, e eles só vendiam para as pessoas da própria Guiana, que pagavam via transferência bancária. Me disseram que eu podia depositar em algum dos bancos da Guiana o equivalente a cerca de R$ 150 na época.
+
+Como é que eu vou depositar num banco da Guiana?
+
+A outra opção era um banco em Nova York. Fui ver e ia ser horrível transferir para lá. Continuei conversando com eles e pedi, por favor, para tentarmos pensar em um meio alternativo.
+
+Eles responderam que entendiam que seria difícil, pois eu era do Brasil. Nunca tinham feito isso, mas topavam tentar receber a transferência em dólar cripto.
+
+Criei uma conta no Picnic, um aplicativo brasileiro de criptomoedas que acho legal, fiz a transferência em USDC e deu certo. A primeira coisa que fiz com o domínio foi pedir para eles apontarem o gerenciamento de DNS para a Cloudflare.
+
+Hoje em dia a Revamped já deu uma bela modernizada. Eles enviaram um e-mail apresentando o portal novo, no qual consigo acompanhar os meus registros, e cadastrei um cartão para o pagamento automático quando for a época de renovar por mais um ano. Não é mais tão artesanal assim.
+
+No final, consegui pagar em criptodólar e aprendi a fazer uma transferência de cripto, o que foi legal. Agora finalmente tenho um encurtador de links e vários projetos além do meu blog.
+
+## O guardião do .gy
+
+As duas letras de cada país vêm de uma lista da ISO, e a [IANA](https://www.iana.org/domains/root/db/gy.html) registra quem cuida de cada final. No caso do .gy, fica a cargo da Guiana prestar o serviço de guardião do registro.
+
+Eu não sabia, mas curiosamente o guardião do .gy dentro da Guiana é a Universidade da Guiana. Quem quer comprar (pessoa ou empresa, eu imagino) compra por intermédio de vendedores. Devem ser algumas empresas, mas na época só encontrei uma, a Revamped.
+
+## Onde ficam os meus sites
+
+Faço todo o gerenciamento do meu domínio na Cloudflare e funciona super bem. Para hospedar sites estáticos uso o Cloudflare Pages ou o Workers com Static Assets, que para mim funcionou melhor do que o GitHub Pages.
+
+No GitHub Pages, acho muito ruim o gerenciamento do workflow de build, que é o tal do GitHub Actions. Para um fluxo de CI/CD mais complexo ele realmente funciona bem, mas quando você quer fazer algo absolutamente simples, que é só rodar um comando de build, ele traz um overhead técnico e mental que me incomoda.
+
+Uma vez configurei o GitHub Actions para fazer o deploy do meu blog, precisei fazer um ajuste e acabei criando 2 workflows. É historicamente conhecida a dificuldade de deletar um workflow para ele não rodar mais, e o meu continuava rodando toda vez que eu fazia um commit. Muito chato.
+
+Com o Cloudflare Pages ou o Workers é muito mais simples e rápido começar a rodar. O Pages é realmente muito fácil, e o Workers com Static Assets tem uma configuração adicional, mas não é nada demais. A minha experiência com eles foi muito melhor.
+
+## Um domínio para vários projetos
+
+Quando comprei o tpou.gy, queria que esse mesmo domínio servisse vários projetos meus, e há duas formas de fazer isso.
+
+A primeira é usar uma barra no final, como tpou.gy/blog e tpou.gy/link. É uma possibilidade, mas na minha opinião acaba sendo um pouco tosca. Tudo aponta para o mesmo lugar, e lá dentro um serviço identifica qual caminho você está procurando e faz uma multiplexação, digamos assim, para o lugar certo. Descobri depois que não era o melhor para o meu caso.
+
+A segunda são os subdomínios. Como sou dono do tpou.gy, posso definir blog.tpou.gy ou link.tpou.gy, e cada um aponta direto para quem está entregando aquele conteúdo. Quando fui pesquisar para tomar a decisão descobri que essa era a forma recomendada e mais adequada.
+
+O legal de lidar com DNS é que ele não exige nenhum tipo de processamento a nível de servidor para apontar para os lugares corretos, porque o apontamento acontece a nível de DNS. Faço o registro uma vez, ele fica distribuído pela Cloudflare e não preciso gastar com um processamento central, como seria com a barra. Acabei comprando o tpou.gy justamente porque resolveria todos esses problemas.
+
+O link.tpou.gy é o meu encurtador. Queria poder referenciar links enormes com links menores até mesmo em posts do blog. Ele é muito simples e usa Workers com armazenamento key value na própria Cloudflare. Depois da barra vem um id pequeno para o link, ou um alias que defino na mão. Vou aprofundar mais em outro post.
+
+## O asterisco
+
+Recentemente criei o `*.app.tpou.gy`, que aponta para uma VPS minha. Assim, quando crio um aplicativo lá dentro, ele ganha um domínio automático. Se eu criar rapidamente um aplicativo para fazer um sorteio, por exemplo, ele fica em sorteio.app.tpou.gy. Basta uma configuração no Nginx, que é o meu reverse proxy, e não preciso ficar criando domínios toda vez.
+
+Há uma curiosidade nisso. Quando você cria um registro na Cloudflare, consegue colocá-lo atrás de uma proteção anti-DDoS, o que é praticamente o padrão. Porém, o asterisco é um registro do tipo wildcard, e para proteger todos os subdomínios que eu fosse criar eu precisaria de uma proteção dinâmica, que é paga. Por isso não estou usando a proteção da Cloudflare neles: um exemplo.app.tpou.gy funciona, com certificado HTTPS e tudo, mas fica exposto a ataques de DDoS.
+
+## Registros A e CNAME
+
+Para ser sincero, eu nem sabia direito a diferença entre os dois.
+
+O registro tipo A é o que crio para apontar para a minha VPS, como no `*.app.tpou.gy`, pois ela tem um IP e é para ele que estou apontando.
+
+Já para apontar para um serviço uso um CNAME, que nada mais é do que um apelido (um alias). Ele aponta para o endereço de um serviço, e não para um endereço IP. No Workers ganho um domínio automático da própria Cloudflare e nem preciso criar o registro, pois ela cuida de tudo. Esse é justamente um dos motivos pelos quais escolhi a Cloudflare.
+
+Não é nada revolucionário, mas faz tempo que não vejo uma explicação clara da diferença entre os tipos de registro, então incluí uma tabela:
+
+| Tipo | Para onde aponta | Exemplo |
+|---|---|---|
+| A | um IP (IPv4) | `*.app.tpou.gy` → a minha VPS |
+| AAAA | um IP mais novo (IPv6) | igual ao A, para quem tem IPv6 |
+| CNAME | outro nome, um apelido | um subdomínio → o endereço de um serviço |
+| MX | o servidor que recebe e-mail | receber e-mail no seu próprio domínio |
+| TXT | um texto qualquer | provar para um serviço que o domínio é seu |
+| NS | os servidores que respondem pelo domínio | `tpou.gy` → a Cloudflare |
